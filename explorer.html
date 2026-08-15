@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dataset Explorer — DataVerse-AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="section-eyebrow">Dataset Explorer</div>
+    <h1 class="display-2" style="color:var(--white)">Find your perfect dataset</h1>
+    <p style="color:var(--text-secondary);max-width:520px;margin-top:10px;">Search, filter, and preview from 12,000+ research-ready datasets across every domain.</p>
+
+    <!-- Search -->
+    <div class="search-wrapper mt-4" style="max-width:640px;margin-left:0;">
+      <i class="fa-solid fa-search"></i>
+      <input type="text" id="explorerSearch" placeholder="e.g. medical imaging, stock prices, sentiment…" />
+      <button class="search-btn" onclick="filterDatasets()">Search</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- SIDEBAR FILTERS -->
+      <div class="col-lg-3">
+        <div class="analytics-panel mb-4">
+          <div class="analytics-header"><h5><i class="fa-solid fa-sliders" style="color:var(--cyan);margin-right:8px"></i>Filters</h5></div>
+          <div style="padding:20px;">
+
+            <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:10px;">Domain</p>
+            <div class="d-flex flex-column gap-2 mb-4">
+              <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:0.85rem;color:var(--text-secondary)">
+                <input type="checkbox" class="domain-filter" value="Computer Vision" style="accent-color:var(--cyan)"> Computer Vision
+              </label>
+              <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:0.85rem;color:var(--text-secondary)">
+                <input type="checkbox" class="domain-filter" value="NLP" style="accent-color:var(--cyan)"> Natural Language Processing
+              </label>
+              <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:0.85rem;color:var(--text-secondary)">
+                <input type="checkbox" class="domain-filter" value="Healthcare" style="accent-color:var(--cyan)"> Healthcare
+              </label>
+              <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:0.85rem;color:var(--text-secondary)">
+                <input type="checkbox" class="domain-filter" value="Finance" style="accent-color:var(--cyan)"> Finance
+              </label>
+              <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:0.85rem;color:var(--text-secondary)">
+                <input type="checkbox" class="domain-filter" value="Climate" style="accent-color:var(--cyan)"> Climate & Environment
+              </label>
+              <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:0.85rem;color:var(--text-secondary)">
+                <input type="checkbox" class="domain-filter" value="Government" style="accent-color:var(--cyan)"> Government & Public
+              </label>
+            </div>
+
+            <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:10px;">Access Type</p>
+            <div class="d-flex flex-column gap-2 mb-4">
+              <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:0.85rem;color:var(--text-secondary)">
+                <input type="checkbox" class="access-filter" value="Free" style="accent-color:var(--emerald)"> <span class="dataset-badge badge-free">Free</span>
+              </label>
+              <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:0.85rem;color:var(--text-secondary)">
+                <input type="checkbox" class="access-filter" value="Premium" style="accent-color:var(--gold)"> <span class="dataset-badge badge-premium">Premium</span>
+              </label>
+              <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:0.85rem;color:var(--text-secondary)">
+                <input type="checkbox" class="access-filter" value="API" style="accent-color:var(--violet)"> <span class="dataset-badge badge-api">API</span>
+              </label>
+            </div>
+
+            <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:10px;">Format</p>
+            <div class="d-flex flex-column gap-2 mb-4">
+              <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:0.85rem;color:var(--text-secondary)">
+                <input type="checkbox" style="accent-color:var(--cyan)"> CSV / Excel
+              </label>
+              <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:0.85rem;color:var(--text-secondary)">
+                <input type="checkbox" style="accent-color:var(--cyan)"> JSON / JSONL
+              </label>
+              <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:0.85rem;color:var(--text-secondary)">
+                <input type="checkbox" style="accent-color:var(--cyan)"> Images (PNG/JPG)
+              </label>
+              <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:0.85rem;color:var(--text-secondary)">
+                <input type="checkbox" style="accent-color:var(--cyan)"> Parquet / HDF5
+              </label>
+            </div>
+
+            <button onclick="filterDatasets()" class="btn-primary-glow w-100 justify-content-center" style="font-size:0.85rem;padding:10px;">
+              <i class="fa-solid fa-filter"></i> Apply Filters
+            </button>
+            <button onclick="resetFilters()" class="btn-ghost w-100 justify-content-center mt-2" style="font-size:0.85rem;padding:9px;">
+              Reset
+            </button>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="col-lg-9">
+        <!-- Sort & Count bar -->
+        <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+          <p style="font-size:0.85rem;color:var(--text-muted)"><span id="resultCount" style="color:var(--white);font-weight:600">12</span> datasets found</p>
+          <div class="d-flex align-items-center gap-2">
+            <span style="font-size:0.82rem;color:var(--text-muted)">Sort by</span>
+            <select class="form-select form-select-sm" style="background:var(--panel);border:1px solid var(--border);color:var(--text-primary);border-radius:8px;font-size:0.82rem;width:auto;">
+              <option>Most Popular</option>
+              <option>Newest</option>
+              <option>Largest Size</option>
+              <option>A – Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filter pills -->
+        <div class="filter-row mb-4">
+          <button class="filter-pill active" onclick="setCategory('all',this)">All</button>
+          <button class="filter-pill" onclick="setCategory('Computer Vision',this)">Computer Vision</button>
+          <button class="filter-pill" onclick="setCategory('NLP',this)">NLP</button>
+          <button class="filter-pill" onclick="setCategory('Healthcare',this)">Healthcare</button>
+          <button class="filter-pill" onclick="setCategory('Finance',this)">Finance</button>
+          <button class="filter-pill" onclick="setCategory('Climate',this)">Climate</button>
+        </div>
+
+        <!-- Dataset Grid -->
+        <div class="row g-4" id="datasetGrid">
+          <!-- Cards generated by JS -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="d-flex justify-content-center mt-5 gap-2" id="pagination">
+          <button class="filter-pill active">1</button>
+          <button class="filter-pill">2</button>
+          <button class="filter-pill">3</button>
+          <button class="filter-pill">→</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+<script>
+const DATASETS = [
+  { id:'imagenet', title:'ImageNet-1K', org:'Stanford Vision Lab', domain:'Computer Vision', access:'Free', desc:'1.28M annotated images for classification benchmarking.', rows:'1.28M images', cols:'1,000 classes', size:'156 GB', icon:'fa-brain', color:'cyan' },
+  { id:'mimic', title:'MIMIC-IV', org:'MIT Critical Data', domain:'Healthcare', access:'API', desc:'De-identified clinical records of 500K+ ICU patients.', rows:'500K patients', cols:'26 tables', size:'48 GB', icon:'fa-heartbeat', color:'gold' },
+  { id:'commoncrawl', title:'Common Crawl', org:'Common Crawl Org', domain:'NLP', access:'Free', desc:'Multi-billion-token web corpus for LLM training.', rows:'250B+ tokens', cols:'60+ languages', size:'2.4 TB', icon:'fa-comment-dots', color:'violet' },
+  { id:'era5', title:'ERA5 Climate', org:'Copernicus / ECMWF', domain:'Climate', access:'Free', desc:'Hourly atmospheric data from 1940 to present.', rows:'80+ years', cols:'240 variables', size:'5 PB', icon:'fa-cloud-sun', color:'emerald' },
+  { id:'sp500', title:'S&P 500 Daily', org:'Yahoo Finance', domain:'Finance', access:'Free', desc:'24 years of OHLCV data for all S&P 500 stocks.', rows:'505 stocks', cols:'24 years', size:'180 MB', icon:'fa-chart-line', color:'cyan' },
+  { id:'eurosat', title:'EuroSAT', org:'Remote Sensing Lab', domain:'Computer Vision', access:'Premium', desc:'Sentinel-2 land-cover imagery across 13 classes.', rows:'27K images', cols:'13 classes', size:'2.8 GB', icon:'fa-satellite', color:'gold' },
+  { id:'squad', title:'SQuAD 2.0', org:'Stanford NLP', domain:'NLP', access:'Free', desc:'Reading comprehension Q&A benchmark with 150K question pairs.', rows:'150K pairs', cols:'Reading Comp.', size:'40 MB', icon:'fa-book-open', color:'violet' },
+  { id:'covid', title:'COVID-19 Open Data', org:'Google Health', domain:'Healthcare', access:'Free', desc:'Global epidemiological data — cases, deaths, vaccinations.', rows:'200+ countries', cols:'80+ features', size:'1.2 GB', icon:'fa-virus', color:'gold' },
+  { id:'mnist', title:'MNIST Digits', org:'Yann LeCun', domain:'Computer Vision', access:'Free', desc:'Handwritten digit benchmark — 70,000 grayscale images.', rows:'70K images', cols:'10 classes', size:'11 MB', icon:'fa-hashtag', color:'cyan' },
+  { id:'worldbank', title:'World Bank WDI', org:'World Bank', domain:'Government', access:'API', desc:'Global development indicators across 200+ economies since 1960.', rows:'200+ countries', cols:'1,400+ indicators', size:'3 GB', icon:'fa-globe', color:'emerald' },
+  { id:'coco', title:'COCO 2017', org:'Microsoft Research', domain:'Computer Vision', access:'Free', desc:'Object detection & segmentation dataset with 330K images.', rows:'330K images', cols:'80 categories', size:'25 GB', icon:'fa-image', color:'cyan' },
+  { id:'glue', title:'GLUE Benchmark', org:'NYU / DeepMind', domain:'NLP', access:'Free', desc:'Multi-task NLP evaluation benchmark across 9 language tasks.', rows:'9 tasks', cols:'Various', size:'500 MB', icon:'fa-spell-check', color:'violet' },
+];
+
+let activeCategory = 'all';
+
+function badgeClass(a) { return a==='Free'?'badge-free':a==='Premium'?'badge-premium':'badge-api'; }
+function iconClass(c)  { return `icon-${c}`; }
+
+function renderDatasets(data) {
+  const grid = document.getElementById('datasetGrid');
+  document.getElementById('resultCount').textContent = data.length;
+  grid.innerHTML = data.map(d => `
+    <div class="col-md-6 col-xl-4">
+      <div class="dataset-card">
+        <div class="dataset-card-header">
+          <div class="dataset-card-icon ${iconClass(d.color)}"><i class="fa-solid ${d.icon}"></i></div>
+          <div class="dataset-card-meta">
+            <h5>${d.title}</h5>
+            <p>${d.org}</p>
+          </div>
+          <span class="dataset-badge ${badgeClass(d.access)}">${d.access}</span>
+        </div>
+        <div class="dataset-card-body"><p>${d.desc}</p></div>
+        <div class="dataset-stats">
+          <div class="ds-stat"><div class="val">${d.rows}</div><div class="lbl">Rows</div></div>
+          <div class="ds-stat"><div class="val">${d.size}</div><div class="lbl">Size</div></div>
+        </div>
+        <div class="dataset-card-footer">
+          <a href="detail.html" class="btn-explore">Explore <i class="fa-solid fa-arrow-right"></i></a>
+          <button class="btn-fav" data-id="${d.id}" data-title="${d.title}"><i class="fa-regular fa-star"></i></button>
+        </div>
+      </div>
+    </div>`).join('');
+  initFavButtons();
+}
+
+function filterDatasets() {
+  const q = document.getElementById('explorerSearch').value.toLowerCase();
+  let data = DATASETS.filter(d => {
+    const matchQ = !q || d.title.toLowerCase().includes(q) || d.domain.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q);
+    const matchCat = activeCategory === 'all' || d.domain === activeCategory;
+    return matchQ && matchCat;
+  });
+  renderDatasets(data);
+}
+
+function setCategory(cat, btn) {
+  activeCategory = cat;
+  document.querySelectorAll('.filter-row .filter-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  filterDatasets();
+}
+
+function resetFilters() {
+  document.getElementById('explorerSearch').value = '';
+  activeCategory = 'all';
+  document.querySelectorAll('.domain-filter,.access-filter').forEach(c => c.checked = false);
+  document.querySelectorAll('.filter-row .filter-pill').forEach((p,i) => p.classList.toggle('active', i===0));
+  renderDatasets(DATASETS);
+}
+
+renderDatasets(DATASETS);
+
+document.getElementById('explorerSearch').addEventListener('keyup', () => filterDatasets());
+</script>
+</body>
+</html>

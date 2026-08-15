@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataVerse-AI — Dataset Discovery Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+
+      <!-- Left -->
+      <div class="col-lg-6">
+        <div class="hero-badge fade-in-up">
+          <span class="pulse"></span> AI-Powered Dataset Discovery
+        </div>
+
+        <h1 class="display-1 hero-title fade-in-up delay-1">
+          Discover the right<br>
+          <span id="typewriter">Datasets</span><span style="color:var(--cyan);animation:pulse 1s infinite">|</span>
+        </h1>
+
+        <p class="hero-sub fade-in-up delay-2">
+          A centralized portal for AI &amp; data science students and researchers to explore, preview, and manage datasets — all in one place.
+        </p>
+
+        <div class="hero-actions fade-in-up delay-3">
+          <a href="explorer.html" class="btn-primary-glow">
+            <i class="fa-solid fa-magnifying-glass"></i> Explore Datasets
+          </a>
+          <a href="analytics.html" class="btn-ghost">
+            <i class="fa-solid fa-chart-line"></i> View Analytics
+          </a>
+        </div>
+
+        <div class="hero-stats fade-in-up delay-4">
+          <div class="stat-item">
+            <div class="stat-number">12<span>K+</span></div>
+            <div class="stat-label">Datasets</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">48<span>+</span></div>
+            <div class="stat-label">Categories</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">3<span>.2M</span></div>
+            <div class="stat-label">Downloads</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">98<span>%</span></div>
+            <div class="stat-label">Uptime</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right – terminal card -->
+      <div class="col-lg-6">
+        <div class="hero-visual fade-in-up delay-2">
+          <div class="terminal-card">
+            <div class="terminal-bar">
+              <span class="t-dot red"></span>
+              <span class="t-dot amber"></span>
+              <span class="t-dot green"></span>
+              <span class="t-title">dataverse-ai / explorer</span>
+            </div>
+            <div class="terminal-body">
+              <div class="dataset-search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search datasets, topics, formats…" />
+              </div>
+              <div class="t-tags">
+                <span class="t-tag cyan">Machine Learning</span>
+                <span class="t-tag gold">Healthcare</span>
+                <span class="t-tag violet">NLP</span>
+                <span class="t-tag emerald">Computer Vision</span>
+                <span class="t-tag cyan">Finance</span>
+                <span class="t-tag gold">Climate</span>
+              </div>
+              <div class="mini-dataset">
+                <div class="mini-dataset-icon cyan"><i class="fa-solid fa-brain"></i></div>
+                <div class="mini-dataset-info">
+                  <div class="name">ImageNet-1K</div>
+                  <div class="meta">Computer Vision · 1.28M images</div>
+                </div>
+                <div class="mini-dataset-size">156 GB</div>
+              </div>
+              <div class="mini-dataset">
+                <div class="mini-dataset-icon gold"><i class="fa-solid fa-heartbeat"></i></div>
+                <div class="mini-dataset-info">
+                  <div class="name">MIMIC-IV Clinical</div>
+                  <div class="meta">Healthcare · 500K+ patients</div>
+                </div>
+                <div class="mini-dataset-size">48 GB</div>
+              </div>
+              <div class="mini-dataset">
+                <div class="mini-dataset-icon violet"><i class="fa-solid fa-comment-dots"></i></div>
+                <div class="mini-dataset-info">
+                  <div class="name">CommonCrawl NLP</div>
+                  <div class="meta">NLP · 250B+ tokens</div>
+                </div>
+                <div class="mini-dataset-size">2.4 TB</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SEARCH ══ -->
+<section class="section-sm" style="background:var(--deep-navy);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="search-wrapper">
+      <i class="fa-solid fa-search"></i>
+      <input type="text" placeholder="Search 12,000+ datasets by name, domain, or format…" />
+      <button class="search-btn">Search</button>
+    </div>
+    <div class="filter-row mt-3 justify-content-center">
+      <button class="filter-pill active">All</button>
+      <button class="filter-pill">ML / AI</button>
+      <button class="filter-pill">Healthcare</button>
+      <button class="filter-pill">Finance</button>
+      <button class="filter-pill">NLP</button>
+      <button class="filter-pill">Climate</button>
+      <button class="filter-pill">Government</button>
+      <button class="filter-pill">Open Source</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-eyebrow">What We Offer</div>
+      <h2 class="display-2 section-title">Everything a researcher needs</h2>
+      <p class="section-sub mx-auto">From discovery to deep analysis, DataVerse covers the full dataset lifecycle.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="card-dv">
+          <div class="card-dv-icon icon-cyan"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+          <h4>Dataset Explorer</h4>
+          <p>Search, filter, and sort across 12,000+ curated datasets with rich metadata previews.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="card-dv">
+          <div class="card-dv-icon icon-gold"><i class="fa-solid fa-layer-group"></i></div>
+          <h4>Category Browser</h4>
+          <p>Browse 48+ organized domains — from healthcare to satellite imagery to finance.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="card-dv">
+          <div class="card-dv-icon icon-violet"><i class="fa-solid fa-table-cells"></i></div>
+          <h4>Dataset Preview</h4>
+          <p>Inspect schema, sample rows, column distributions, and quality scores before downloading.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="card-dv">
+          <div class="card-dv-icon icon-emerald"><i class="fa-solid fa-chart-column"></i></div>
+          <h4>Analytics Dashboard</h4>
+          <p>Track trends, explore dataset growth over time, and compare usage across categories.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="card-dv">
+          <div class="card-dv-icon icon-gold"><i class="fa-solid fa-star"></i></div>
+          <h4>Favorites</h4>
+          <p>Save datasets to your personal collection and revisit them anytime with one click.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="card-dv">
+          <div class="card-dv-icon icon-cyan"><i class="fa-solid fa-robot"></i></div>
+          <h4>AI Recommendations</h4>
+          <p>Get smart suggestions based on your research topic, task type, and past searches.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ POPULAR DATASETS ══ -->
+<section class="section" style="background:var(--deep-navy);">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-5 flex-wrap gap-3">
+      <div>
+        <div class="section-eyebrow">Trending Now</div>
+        <h2 class="display-2 section-title mb-0">Popular Datasets</h2>
+      </div>
+      <a href="explorer.html" class="btn-ghost" style="font-size:0.85rem;">View all <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="row g-4">
+
+      <!-- Card 1 -->
+      <div class="col-md-6 col-xl-4 reveal">
+        <div class="dataset-card">
+          <div class="dataset-card-header">
+            <div class="dataset-card-icon icon-cyan"><i class="fa-solid fa-brain"></i></div>
+            <div class="dataset-card-meta">
+              <h5>ImageNet-1K</h5>
+              <p>Stanford Vision Lab</p>
+            </div>
+            <span class="dataset-badge badge-free">Free</span>
+          </div>
+          <div class="dataset-card-body">
+            <p>1.28 million hand-annotated images across 1,000 object categories. The benchmark for image classification research.</p>
+          </div>
+          <div class="dataset-stats">
+            <div class="ds-stat"><div class="val">1.28M</div><div class="lbl">Images</div></div>
+            <div class="ds-stat"><div class="val">1,000</div><div class="lbl">Classes</div></div>
+            <div class="ds-stat"><div class="val">156 GB</div><div class="lbl">Size</div></div>
+          </div>
+          <div class="dataset-card-footer">
+            <a href="detail.html" class="btn-explore">Explore <i class="fa-solid fa-arrow-right"></i></a>
+            <button class="btn-fav" data-id="imagenet" data-title="ImageNet-1K"><i class="fa-regular fa-star"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-6 col-xl-4 reveal">
+        <div class="dataset-card">
+          <div class="dataset-card-header">
+            <div class="dataset-card-icon icon-gold"><i class="fa-solid fa-heartbeat"></i></div>
+            <div class="dataset-card-meta">
+              <h5>MIMIC-IV</h5>
+              <p>MIT Critical Data</p>
+            </div>
+            <span class="dataset-badge badge-api">API</span>
+          </div>
+          <div class="dataset-card-body">
+            <p>De-identified health data of 500K+ ICU patients — labs, vitals, diagnoses, procedures, and outcomes.</p>
+          </div>
+          <div class="dataset-stats">
+            <div class="ds-stat"><div class="val">500K+</div><div class="lbl">Patients</div></div>
+            <div class="ds-stat"><div class="val">26</div><div class="lbl">Tables</div></div>
+            <div class="ds-stat"><div class="val">48 GB</div><div class="lbl">Size</div></div>
+          </div>
+          <div class="dataset-card-footer">
+            <a href="detail.html" class="btn-explore">Explore <i class="fa-solid fa-arrow-right"></i></a>
+            <button class="btn-fav" data-id="mimic" data-title="MIMIC-IV"><i class="fa-regular fa-star"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-6 col-xl-4 reveal">
+        <div class="dataset-card">
+          <div class="dataset-card-header">
+            <div class="dataset-card-icon icon-violet"><i class="fa-solid fa-comment-dots"></i></div>
+            <div class="dataset-card-meta">
+              <h5>Common Crawl</h5>
+              <p>Common Crawl Org</p>
+            </div>
+            <span class="dataset-badge badge-free">Free</span>
+          </div>
+          <div class="dataset-card-body">
+            <p>Multi-billion-token web crawl corpus used to train GPT, BERT, and most large language models.</p>
+          </div>
+          <div class="dataset-stats">
+            <div class="ds-stat"><div class="val">250B+</div><div class="lbl">Tokens</div></div>
+            <div class="ds-stat"><div class="val">60+</div><div class="lbl">Languages</div></div>
+            <div class="ds-stat"><div class="val">2.4 TB</div><div class="lbl">Size</div></div>
+          </div>
+          <div class="dataset-card-footer">
+            <a href="detail.html" class="btn-explore">Explore <i class="fa-solid fa-arrow-right"></i></a>
+            <button class="btn-fav" data-id="commoncrawl" data-title="Common Crawl"><i class="fa-regular fa-star"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-md-6 col-xl-4 reveal">
+        <div class="dataset-card">
+          <div class="dataset-card-header">
+            <div class="dataset-card-icon icon-emerald"><i class="fa-solid fa-cloud-sun"></i></div>
+            <div class="dataset-card-meta">
+              <h5>ERA5 Climate</h5>
+              <p>Copernicus / ECMWF</p>
+            </div>
+            <span class="dataset-badge badge-free">Free</span>
+          </div>
+          <div class="dataset-card-body">
+            <p>Hourly estimates of atmospheric variables from 1940 to present, covering land, sea, and atmosphere.</p>
+          </div>
+          <div class="dataset-stats">
+            <div class="ds-stat"><div class="val">80+ yrs</div><div class="lbl">Coverage</div></div>
+            <div class="ds-stat"><div class="val">240</div><div class="lbl">Variables</div></div>
+            <div class="ds-stat"><div class="val">5 PB</div><div class="lbl">Size</div></div>
+          </div>
+          <div class="dataset-card-footer">
+            <a href="detail.html" class="btn-explore">Explore <i class="fa-solid fa-arrow-right"></i></a>
+            <button class="btn-fav" data-id="era5" data-title="ERA5 Climate"><i class="fa-regular fa-star"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="col-md-6 col-xl-4 reveal">
+        <div class="dataset-card">
+          <div class="dataset-card-header">
+            <div class="dataset-card-icon icon-cyan"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="dataset-card-meta">
+              <h5>S&amp;P 500 Daily</h5>
+              <p>Kaggle / Yahoo Finance</p>
+            </div>
+            <span class="dataset-badge badge-free">Free</span>
+          </div>
+          <div class="dataset-card-body">
+            <p>Daily OHLCV price data for all S&amp;P 500 constituents from 2000 to present, ideal for quant research.</p>
+          </div>
+          <div class="dataset-stats">
+            <div class="ds-stat"><div class="val">505</div><div class="lbl">Stocks</div></div>
+            <div class="ds-stat"><div class="val">24 yrs</div><div class="lbl">History</div></div>
+            <div class="ds-stat"><div class="val">180 MB</div><div class="lbl">Size</div></div>
+          </div>
+          <div class="dataset-card-footer">
+            <a href="detail.html" class="btn-explore">Explore <i class="fa-solid fa-arrow-right"></i></a>
+            <button class="btn-fav" data-id="sp500" data-title="S&P 500 Daily"><i class="fa-regular fa-star"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="col-md-6 col-xl-4 reveal">
+        <div class="dataset-card">
+          <div class="dataset-card-header">
+            <div class="dataset-card-icon icon-gold"><i class="fa-solid fa-satellite"></i></div>
+            <div class="dataset-card-meta">
+              <h5>EuroSAT</h5>
+              <p>Remote Sensing Lab</p>
+            </div>
+            <span class="dataset-badge badge-premium">Premium</span>
+          </div>
+          <div class="dataset-card-body">
+            <p>Sentinel-2 satellite imagery covering 13 land use and land cover classes across Europe at 10m resolution.</p>
+          </div>
+          <div class="dataset-stats">
+            <div class="ds-stat"><div class="val">27K</div><div class="lbl">Images</div></div>
+            <div class="ds-stat"><div class="val">13</div><div class="lbl">Classes</div></div>
+            <div class="ds-stat"><div class="val">2.8 GB</div><div class="lbl">Size</div></div>
+          </div>
+          <div class="dataset-card-footer">
+            <a href="detail.html" class="btn-explore">Explore <i class="fa-solid fa-arrow-right"></i></a>
+            <button class="btn-fav" data-id="eurosat" data-title="EuroSAT"><i class="fa-regular fa-star"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ══ -->
+<section class="section" style="background:var(--cosmos);">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+        <div class="accent-line mx-auto"></div>
+        <h2 class="display-2 section-title">Start your research today</h2>
+        <p class="section-sub mx-auto mb-4">No account needed. Browse, preview, and favorite datasets instantly.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a href="explorer.html" class="btn-primary-glow">
+            <i class="fa-solid fa-rocket"></i> Launch Explorer
+          </a>
+          <a href="categories.html" class="btn-ghost">
+            <i class="fa-solid fa-layer-group"></i> Browse Categories
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

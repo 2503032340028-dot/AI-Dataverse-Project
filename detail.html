@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ImageNet-1K — DataVerse-AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<!-- BREADCRUMB -->
+<div style="background:var(--deep-navy);border-bottom:1px solid var(--border);padding:12px 0;">
+  <div class="container">
+    <nav style="font-size:0.8rem;color:var(--text-muted)">
+      <a href="index.html" style="color:var(--text-muted);text-decoration:none">Home</a>
+      <span style="margin:0 8px">›</span>
+      <a href="explorer.html" style="color:var(--text-muted);text-decoration:none">Explorer</a>
+      <span style="margin:0 8px">›</span>
+      <span style="color:var(--cyan)">ImageNet-1K</span>
+    </nav>
+  </div>
+</div>
+
+<section class="page-hero" style="padding:56px 0 48px;">
+  <div class="container">
+    <div class="d-flex align-items-start gap-4 flex-wrap">
+      <div class="dataset-card-icon icon-cyan" style="width:64px;height:64px;border-radius:16px;font-size:1.6rem;flex-shrink:0">
+        <i class="fa-solid fa-brain"></i>
+      </div>
+      <div class="flex-grow-1">
+        <div class="d-flex align-items-center gap-3 flex-wrap mb-2">
+          <h1 style="color:var(--white);font-size:2rem;margin:0">ImageNet-1K</h1>
+          <span class="dataset-badge badge-free" style="font-size:0.78rem">Free</span>
+          <span class="t-tag cyan">Computer Vision</span>
+        </div>
+        <p style="color:var(--text-secondary);margin:0">Stanford Vision Lab &nbsp;·&nbsp; Last updated March 2024</p>
+      </div>
+      <div class="d-flex gap-3 flex-wrap mt-2">
+        <button class="btn-primary-glow" style="padding:10px 22px;font-size:0.85rem" onclick="showToast('<i class=\'fa-solid fa-download\'></i> Download started!')">
+          <i class="fa-solid fa-download"></i> Download
+        </button>
+        <button class="btn-ghost" style="padding:9px 18px;font-size:0.85rem" onclick="showToast('<i class=\'fa-solid fa-link\'></i> Link copied!')">
+          <i class="fa-solid fa-share-nodes"></i> Share
+        </button>
+        <button class="btn-fav btn-ghost" data-id="imagenet" data-title="ImageNet-1K" style="padding:9px 18px;font-size:0.85rem;display:flex;align-items:center;gap:6px;">
+          <i class="fa-regular fa-star"></i> Save
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAIL BODY -->
+<section class="section">
+  <div class="container">
+    <div class="detail-grid">
+
+      <!-- MAIN -->
+      <div>
+        <!-- Tabs -->
+        <ul class="nav mb-4" style="gap:4px;border-bottom:1px solid var(--border);padding-bottom:0;">
+          <li class="nav-item"><button class="filter-pill active" onclick="showTab('overview',this)">Overview</button></li>
+          <li class="nav-item"><button class="filter-pill" onclick="showTab('preview',this)">Data Preview</button></li>
+          <li class="nav-item"><button class="filter-pill" onclick="showTab('columns',this)">Columns</button></li>
+          <li class="nav-item"><button class="filter-pill" onclick="showTab('charts',this)">Charts</button></li>
+        </ul>
+
+        <!-- TAB: OVERVIEW -->
+        <div id="tab-overview">
+          <h4 style="color:var(--white);margin-bottom:12px">About this dataset</h4>
+          <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:20px;">
+            ImageNet-1K is the most widely used benchmark in computer vision research, curated by the Stanford Vision Lab. It contains 1.28 million training images and 50,000 validation images hand-annotated across 1,000 object categories following the WordNet hierarchy.
+          </p>
+          <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:24px;">
+            The dataset underpins virtually all major image classification architectures — AlexNet, VGG, ResNet, EfficientNet, and Vision Transformers all use ImageNet-1K as their primary training and evaluation benchmark. If you are building a computer vision project, this is the starting point.
+          </p>
+
+          <!-- Stats row -->
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+              <div class="kpi-card">
+                <div class="kpi-value" style="font-size:1.6rem">1.28M</div>
+                <div class="kpi-label">Training Images</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="kpi-card">
+                <div class="kpi-value" style="font-size:1.6rem">1,000</div>
+                <div class="kpi-label">Classes</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="kpi-card">
+                <div class="kpi-value" style="font-size:1.6rem">156 GB</div>
+                <div class="kpi-label">Total Size</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="kpi-card">
+                <div class="kpi-value" style="font-size:1.6rem">4.8★</div>
+                <div class="kpi-label">Quality Score</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quality bars -->
+          <div class="analytics-panel">
+            <div class="analytics-header"><h5>Quality Metrics</h5></div>
+            <div class="analytics-body">
+              <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1"><span style="font-size:0.82rem;color:var(--text-secondary)">Label Accuracy</span><span style="font-size:0.82rem;color:var(--cyan)">96%</span></div>
+                <div class="progress-dv"><div class="bar" style="width:96%"></div></div>
+              </div>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1"><span style="font-size:0.82rem;color:var(--text-secondary)">Class Balance</span><span style="font-size:0.82rem;color:var(--cyan)">87%</span></div>
+                <div class="progress-dv"><div class="bar" style="width:87%"></div></div>
+              </div>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between mb-1"><span style="font-size:0.82rem;color:var(--text-secondary)">Completeness</span><span style="font-size:0.82rem;color:var(--cyan)">99%</span></div>
+                <div class="progress-dv"><div class="bar" style="width:99%"></div></div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between mb-1"><span style="font-size:0.82rem;color:var(--text-secondary)">Documentation</span><span style="font-size:0.82rem;color:var(--cyan)">92%</span></div>
+                <div class="progress-dv"><div class="bar" style="width:92%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: PREVIEW -->
+        <div id="tab-preview" style="display:none">
+          <h4 style="color:var(--white);margin-bottom:16px">Sample Records</h4>
+          <div class="analytics-panel">
+            <div style="overflow-x:auto">
+              <table class="table-dv">
+                <thead>
+                  <tr>
+                    <th>image_id</th><th>filename</th><th>class_id</th><th>class_name</th><th>split</th><th>width</th><th>height</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono">n01440764_10026</td><td class="name-cell">n01440764_10026.JPEG</td><td class="mono">1</td><td>tench</td><td><span class="t-tag cyan" style="display:inline">train</span></td><td>500</td><td>375</td></tr>
+                  <tr><td class="mono">n01440764_10027</td><td class="name-cell">n01440764_10027.JPEG</td><td class="mono">1</td><td>tench</td><td><span class="t-tag cyan" style="display:inline">train</span></td><td>500</td><td>333</td></tr>
+                  <tr><td class="mono">n01484850_10031</td><td class="name-cell">n01484850_10031.JPEG</td><td class="mono">2</td><td>great white shark</td><td><span class="t-tag cyan" style="display:inline">train</span></td><td>500</td><td>378</td></tr>
+                  <tr><td class="mono">n01491361_10048</td><td class="name-cell">n01491361_10048.JPEG</td><td class="mono">3</td><td>tiger shark</td><td><span class="t-tag gold" style="display:inline">val</span></td><td>500</td><td>375</td></tr>
+                  <tr><td class="mono">n01494475_10024</td><td class="name-cell">n01494475_10024.JPEG</td><td class="mono">4</td><td>hammerhead</td><td><span class="t-tag gold" style="display:inline">val</span></td><td>500</td><td>332</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: COLUMNS -->
+        <div id="tab-columns" style="display:none">
+          <h4 style="color:var(--white);margin-bottom:16px">Schema</h4>
+          <div class="analytics-panel">
+            <div style="overflow-x:auto">
+              <table class="table-dv">
+                <thead><tr><th>Column</th><th>Type</th><th>Nullable</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr><td class="name-cell mono">image_id</td><td><span class="t-tag cyan" style="display:inline;font-size:0.7rem">STRING</span></td><td style="color:var(--emerald)">No</td><td>Unique WordNet-based identifier</td></tr>
+                  <tr><td class="name-cell mono">filename</td><td><span class="t-tag cyan" style="display:inline;font-size:0.7rem">STRING</span></td><td style="color:var(--emerald)">No</td><td>JPEG file path relative to root</td></tr>
+                  <tr><td class="name-cell mono">class_id</td><td><span class="t-tag violet" style="display:inline;font-size:0.7rem">INTEGER</span></td><td style="color:var(--emerald)">No</td><td>Numeric class label (0–999)</td></tr>
+                  <tr><td class="name-cell mono">class_name</td><td><span class="t-tag cyan" style="display:inline;font-size:0.7rem">STRING</span></td><td style="color:var(--emerald)">No</td><td>Human-readable class label</td></tr>
+                  <tr><td class="name-cell mono">synset_id</td><td><span class="t-tag cyan" style="display:inline;font-size:0.7rem">STRING</span></td><td style="color:var(--emerald)">No</td><td>WordNet synset (e.g. n01440764)</td></tr>
+                  <tr><td class="name-cell mono">split</td><td><span class="t-tag gold" style="display:inline;font-size:0.7rem">ENUM</span></td><td style="color:var(--emerald)">No</td><td>train / val / test</td></tr>
+                  <tr><td class="name-cell mono">width</td><td><span class="t-tag violet" style="display:inline;font-size:0.7rem">INTEGER</span></td><td style="color:var(--text-muted)">Yes</td><td>Image width in pixels</td></tr>
+                  <tr><td class="name-cell mono">height</td><td><span class="t-tag violet" style="display:inline;font-size:0.7rem">INTEGER</span></td><td style="color:var(--text-muted)">Yes</td><td>Image height in pixels</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: CHARTS -->
+        <div id="tab-charts" style="display:none">
+          <h4 style="color:var(--white);margin-bottom:16px">Class Distribution (Top 10)</h4>
+          <div class="analytics-panel mb-4">
+            <div class="analytics-body">
+              <canvas id="classChart" height="200"></canvas>
+            </div>
+          </div>
+          <h4 style="color:var(--white);margin-bottom:16px">Image Size Distribution</h4>
+          <div class="analytics-panel">
+            <div class="analytics-body">
+              <canvas id="sizeChart" height="180"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="detail-sidebar">
+        <div class="sidebar-card">
+          <div class="sb-header">Dataset Info</div>
+          <div class="sb-body">
+            <div class="info-row"><span class="key">License</span><span class="val">Non-commercial</span></div>
+            <div class="info-row"><span class="key">Format</span><span class="val">JPEG + CSV</span></div>
+            <div class="info-row"><span class="key">Size</span><span class="val">156 GB</span></div>
+            <div class="info-row"><span class="key">Updated</span><span class="val">Mar 2024</span></div>
+            <div class="info-row"><span class="key">Downloads</span><span class="val">284,120</span></div>
+            <div class="info-row"><span class="key">Citations</span><span class="val">140,000+</span></div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sb-header">Tags</div>
+          <div class="sb-body">
+            <div class="t-tags">
+              <span class="t-tag cyan">Computer Vision</span>
+              <span class="t-tag violet">Classification</span>
+              <span class="t-tag gold">Benchmark</span>
+              <span class="t-tag emerald">Deep Learning</span>
+              <span class="t-tag cyan">CNN</span>
+              <span class="t-tag violet">Transfer Learning</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sb-header">Related Datasets</div>
+          <div class="sb-body">
+            <div class="mini-dataset" onclick="location.href='detail.html'" style="margin-bottom:8px">
+              <div class="mini-dataset-icon cyan" style="width:30px;height:30px;font-size:0.8rem"><i class="fa-solid fa-image"></i></div>
+              <div class="mini-dataset-info"><div class="name" style="font-size:0.8rem">COCO 2017</div><div class="meta">Detection</div></div>
+            </div>
+            <div class="mini-dataset" onclick="location.href='detail.html'" style="margin-bottom:8px">
+              <div class="mini-dataset-icon gold" style="width:30px;height:30px;font-size:0.8rem"><i class="fa-solid fa-eye"></i></div>
+              <div class="mini-dataset-info"><div class="name" style="font-size:0.8rem">Open Images v7</div><div class="meta">Segmentation</div></div>
+            </div>
+            <div class="mini-dataset" onclick="location.href='detail.html'">
+              <div class="mini-dataset-icon violet" style="width:30px;height:30px;font-size:0.8rem"><i class="fa-solid fa-cube"></i></div>
+              <div class="mini-dataset-info"><div class="name" style="font-size:0.8rem">Places365</div><div class="meta">Scene Recognition</div></div>
+            </div>
+          </div>
+        </div>
+
+        <a href="explorer.html" class="btn-ghost w-100 justify-content-center" style="font-size:0.85rem;padding:10px;">
+          <i class="fa-solid fa-arrow-left"></i> Back to Explorer
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+<script>
+const CHART_OPTS = {
+  plugins: { legend: { display: false } },
+  scales: {
+    x: { grid: { color: '#1E2F50' }, ticks: { color: '#8FA3C8', font: { size: 11 } } },
+    y: { grid: { color: '#1E2F50' }, ticks: { color: '#8FA3C8', font: { size: 11 } } }
+  }
+};
+
+function showTab(id, btn) {
+  ['overview','preview','columns','charts'].forEach(t => document.getElementById('tab-'+t).style.display = (t===id?'':'none'));
+  btn.closest('ul').querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  if (id==='charts') initCharts();
+}
+
+let chartsInit = false;
+function initCharts() {
+  if (chartsInit) return; chartsInit = true;
+
+  new Chart(document.getElementById('classChart'), {
+    type: 'bar',
+    data: {
+      labels: ['tench','shark','tiger shark','hammerhead','stingray','cock','hen','ostrich','flamingo','hummingbird'],
+      datasets: [{ data: [1300,1279,1298,1267,1302,1289,1310,1255,1301,1290],
+        backgroundColor: 'rgba(0,212,255,0.6)', borderColor: '#00D4FF', borderWidth: 1, borderRadius: 4 }]
+    },
+    options: CHART_OPTS
+  });
+
+  new Chart(document.getElementById('sizeChart'), {
+    type: 'line',
+    data: {
+      labels: ['<200px','200-300','300-400','400-500','500px+'],
+      datasets: [{ label: 'Images', data: [12000, 98000, 380000, 640000, 152000],
+        borderColor: '#7C6FFF', backgroundColor: 'rgba(124,111,255,0.1)',
+        fill: true, tension: 0.4, pointBackgroundColor: '#7C6FFF' }]
+    },
+    options: CHART_OPTS
+  });
+}
+</script>
+</body>
+</html>

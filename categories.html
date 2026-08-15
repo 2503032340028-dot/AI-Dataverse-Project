@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categories — DataVerse-AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="section-eyebrow">Browse by Domain</div>
+    <h1 class="display-2" style="color:var(--white)">Dataset Categories</h1>
+    <p style="color:var(--text-secondary);margin-top:10px;max-width:500px;">Explore 48+ curated domains. Click any category to instantly filter datasets.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Search inside categories -->
+    <div class="search-wrapper mb-5" style="max-width:500px;margin-left:0!important;">
+      <i class="fa-solid fa-search"></i>
+      <input type="text" id="catSearch" placeholder="Search a category…" />
+    </div>
+
+    <h5 style="color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:20px;">AI & Machine Learning</h5>
+    <div class="row g-4 mb-5" id="catGridAI">
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--cyan)"><div class="cat-icon icon-cyan"><i class="fa-solid fa-brain"></i></div><h5>Computer Vision</h5><p>Image classification, detection, segmentation</p><div class="category-count"><span style="color:var(--cyan)">1,840</span> datasets</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--violet)"><div class="cat-icon icon-violet"><i class="fa-solid fa-comment-dots"></i></div><h5>NLP & Text</h5><p>Language models, Q&A, sentiment, translation</p><div class="category-count"><span style="color:var(--violet)">2,120</span> datasets</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--gold)"><div class="cat-icon icon-gold"><i class="fa-solid fa-microphone"></i></div><h5>Speech & Audio</h5><p>ASR, speaker recognition, audio events</p><div class="category-count"><span style="color:var(--gold)">480</span> datasets</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--emerald)"><div class="cat-icon icon-emerald"><i class="fa-solid fa-robot"></i></div><h5>Reinforcement Learning</h5><p>Environments, game logs, control datasets</p><div class="category-count"><span style="color:var(--emerald)">260</span> datasets</div></div></a></div>
+    </div>
+
+    <h5 style="color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:20px;">Science & Research</h5>
+    <div class="row g-4 mb-5">
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--gold)"><div class="cat-icon icon-gold"><i class="fa-solid fa-heartbeat"></i></div><h5>Healthcare</h5><p>Clinical data, genomics, imaging, EHR</p><div class="category-count"><span style="color:var(--gold)">1,540</span> datasets</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--cyan)"><div class="cat-icon icon-cyan"><i class="fa-solid fa-cloud-sun"></i></div><h5>Climate & Weather</h5><p>Atmospheric, ocean, sea-level, emissions</p><div class="category-count"><span style="color:var(--cyan)">390</span> datasets</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--violet)"><div class="cat-icon icon-violet"><i class="fa-solid fa-dna"></i></div><h5>Biology & Genomics</h5><p>DNA, protein sequences, cellular imaging</p><div class="category-count"><span style="color:var(--violet)">720</span> datasets</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--emerald)"><div class="cat-icon icon-emerald"><i class="fa-solid fa-atom"></i></div><h5>Physics & Astronomy</h5><p>Particle physics, telescope imagery, signals</p><div class="category-count"><span style="color:var(--emerald)">310</span> datasets</div></div></a></div>
+    </div>
+
+    <h5 style="color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:20px;">Business & Society</h5>
+    <div class="row g-4 mb-5">
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--cyan)"><div class="cat-icon icon-cyan"><i class="fa-solid fa-chart-line"></i></div><h5>Finance & Markets</h5><p>Stock prices, crypto, economic indicators</p><div class="category-count"><span style="color:var(--cyan)">890</span> datasets</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--gold)"><div class="cat-icon icon-gold"><i class="fa-solid fa-users"></i></div><h5>Social Science</h5><p>Survey data, demographics, social networks</p><div class="category-count"><span style="color:var(--gold)">640</span> datasets</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--violet)"><div class="cat-icon icon-violet"><i class="fa-solid fa-landmark"></i></div><h5>Government & Policy</h5><p>Census, crime, elections, public spending</p><div class="category-count"><span style="color:var(--violet)">1,020</span> datasets</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--emerald)"><div class="cat-icon icon-emerald"><i class="fa-solid fa-graduation-cap"></i></div><h5>Education</h5><p>Student performance, LMS logs, MOOC data</p><div class="category-count"><span style="color:var(--emerald)">280</span> datasets</div></div></a></div>
+    </div>
+
+    <h5 style="color:var(--text-muted);font-size:0.75rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:20px;">Technology & Engineering</h5>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--cyan)"><div class="cat-icon icon-cyan"><i class="fa-solid fa-code"></i></div><h5>Software & Code</h5><p>GitHub, bug reports, code quality metrics</p><div class="category-count"><span style="color:var(--cyan)">430</span> datasets</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--gold)"><div class="cat-icon icon-gold"><i class="fa-solid fa-satellite"></i></div><h5>Remote Sensing</h5><p>Satellite, aerial, LiDAR, SAR imagery</p><div class="category-count"><span style="color:var(--gold)">560</span> datasets</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--violet)"><div class="cat-icon icon-violet"><i class="fa-solid fa-car"></i></div><h5>Autonomous Vehicles</h5><p>LiDAR scans, driving logs, traffic datasets</p><div class="category-count"><span style="color:var(--violet)">190</span> datasets</div></div></a></div>
+      <div class="col-6 col-md-4 col-lg-3"><a href="explorer.html" style="text-decoration:none"><div class="category-card" style="--accent-color:var(--emerald)"><div class="cat-icon icon-emerald"><i class="fa-solid fa-shield-halved"></i></div><h5>Cybersecurity</h5><p>Network traffic, malware, intrusion logs</p><div class="category-count"><span style="color:var(--emerald)">310</span> datasets</div></div></a></div>
+    </div>
+
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.getElementById('catSearch').addEventListener('input', function() {
+  const q = this.value.toLowerCase();
+  document.querySelectorAll('.category-card').forEach(card => {
+    const txt = card.textContent.toLowerCase();
+    card.closest('.col-6').style.display = txt.includes(q) ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>

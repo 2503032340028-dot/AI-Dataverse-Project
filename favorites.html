@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Favorites — DataVerse-AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="section-eyebrow">My Collection</div>
+    <h1 class="display-2" style="color:var(--white)">Saved Favorites</h1>
+    <p style="color:var(--text-secondary);margin-top:10px">Your personally curated list of datasets — saved for quick access.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Stats row -->
+    <div class="row g-3 mb-5" id="favStats" style="display:none!important">
+      <div class="col-6 col-md-3">
+        <div class="kpi-card">
+          <div class="kpi-value" id="statCount">0</div>
+          <div class="kpi-label">Saved Datasets</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kpi-card">
+          <div class="kpi-value" id="statLatest">—</div>
+          <div class="kpi-label">Latest Added</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3" id="favToolbar" style="display:none!important">
+      <div class="search-wrapper" style="max-width:380px;margin:0;padding:10px 16px;">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" id="favSearch" placeholder="Filter favorites…" />
+      </div>
+      <button class="btn-ghost" style="font-size:0.82rem;color:#FF6B6B;border-color:#FF6B6B;padding:8px 18px" onclick="clearAll()">
+        <i class="fa-solid fa-trash"></i> Clear All
+      </button>
+    </div>
+
+    <!-- Grid -->
+    <div class="row g-4" id="favGrid"></div>
+
+    <!-- Empty state -->
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon"><i class="fa-regular fa-star"></i></div>
+      <h5>No favorites yet</h5>
+      <p>Star any dataset from the explorer and it will appear here.</p>
+      <a href="explorer.html" class="btn-primary-glow mt-4" style="display:inline-flex">
+        <i class="fa-solid fa-magnifying-glass"></i> Browse Datasets
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+<script>
+// Metadata lookup for display
+const META = {
+  imagenet:     { icon:'fa-brain',       color:'cyan',   org:'Stanford Vision Lab', domain:'Computer Vision', access:'Free',  size:'156 GB' },
+  mimic:        { icon:'fa-heartbeat',   color:'gold',   org:'MIT Critical Data',   domain:'Healthcare',      access:'API',   size:'48 GB'  },
+  commoncrawl:  { icon:'fa-comment-dots',color:'violet', org:'Common Crawl Org',    domain:'NLP',             access:'Free',  size:'2.4 TB' },
+  era5:         { icon:'fa-cloud-sun',   color:'emerald',org:'Copernicus / ECMWF',  domain:'Climate',         access:'Free',  size:'5 PB'   },
+  sp500:        { icon:'fa-chart-line',  color:'cyan',   org:'Yahoo Finance',       domain:'Finance',         access:'Free',  size:'180 MB' },
+  eurosat:      { icon:'fa-satellite',   color:'gold',   org:'Remote Sensing Lab',  domain:'Computer Vision', access:'Premium',size:'2.8 GB' },
+};
+
+function badgeClass(a) { return a==='Free'?'badge-free':a==='Premium'?'badge-premium':'badge-api'; }
+
+function renderFavorites(filter='') {
+  const favs = getFavorites();
+  const grid = document.getElementById('favGrid');
+  const empty = document.getElementById('emptyState');
+  const toolbar = document.getElementById('favToolbar');
+  const statsRow = document.getElementById('favStats');
+
+  const filtered = favs.filter(f => f.title.toLowerCase().includes(filter.toLowerCase()));
+
+  if (favs.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    toolbar.style.display = 'none';
+    statsRow.style.display = 'none';
+    return;
+  }
+
+  empty.style.display = 'none';
+  toolbar.style.removeProperty('display');
+  statsRow.style.removeProperty('display');
+  document.getElementById('statCount').textContent = favs.length;
+  const latestDate = new Date(Math.max(...favs.map(f=>new Date(f.added))));
+  document.getElementById('statLatest').textContent = latestDate.toLocaleDateString('en-IN',{day:'2-digit',month:'short'});
+
+  grid.innerHTML = filtered.map(f => {
+    const m = META[f.id] || { icon:'fa-database', color:'cyan', org:'Unknown', domain:'General', access:'Free', size:'N/A' };
+    const added = new Date(f.added).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+    return `
+    <div class="col-md-6 col-xl-4">
+      <div class="dataset-card">
+        <div class="dataset-card-header">
+          <div class="dataset-card-icon icon-${m.color}"><i class="fa-solid ${m.icon}"></i></div>
+          <div class="dataset-card-meta">
+            <h5>${f.title}</h5>
+            <p>${m.org}</p>
+          </div>
+          <span class="dataset-badge ${badgeClass(m.access)}">${m.access}</span>
+        </div>
+        <div class="dataset-card-body">
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            <span class="t-tag cyan">${m.domain}</span>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px"><i class="fa-solid fa-clock" style="margin-right:4px"></i>Added ${added} &nbsp;·&nbsp; ${m.size}</p>
+        </div>
+        <div class="dataset-card-footer">
+          <a href="detail.html" class="btn-explore">Open Dataset <i class="fa-solid fa-arrow-right"></i></a>
+          <button class="btn-fav active" data-id="${f.id}" data-title="${f.title}" title="Remove from favorites"><i class="fa-solid fa-star"></i></button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  if (filtered.length === 0 && filter) {
+    grid.innerHTML = `<div class="col-12"><p style="color:var(--text-muted);text-align:center;padding:40px">No favorites matching "<strong>${filter}</strong>"</p></div>`;
+  }
+
+  // Re-bind fav buttons so removal works
+  document.querySelectorAll('.btn-fav').forEach(btn => {
+    btn.addEventListener('click', function() {
+      toggleFavorite(this.dataset.id, this.dataset.title);
+      renderFavorites(document.getElementById('favSearch')?.value || '');
+    });
+  });
+}
+
+function clearAll() {
+  if (confirm('Remove all saved favorites?')) {
+    saveFavorites([]);
+    renderFavorites();
+    showToast('<i class="fa-solid fa-trash"></i> All favorites cleared');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderFavorites();
+  document.getElementById('favSearch')?.addEventListener('input', e => renderFavorites(e.target.value));
+});
+</script>
+</body>
+</html>

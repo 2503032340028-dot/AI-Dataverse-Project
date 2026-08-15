@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — DataVerse-AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="section-eyebrow">Get in Touch</div>
+    <h1 class="display-2" style="color:var(--white)">Contact &amp; Feedback</h1>
+    <p style="color:var(--text-secondary);margin-top:10px;max-width:480px">Have a dataset to suggest, found a bug, or want to collaborate? Reach out below.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- FORM -->
+      <div class="col-lg-7">
+        <div class="analytics-panel">
+          <div class="analytics-header">
+            <h5><i class="fa-solid fa-paper-plane" style="color:var(--cyan);margin-right:8px"></i>Send a Message</h5>
+          </div>
+          <div class="analytics-body">
+            <form class="form-dv" id="contactForm" onsubmit="submitForm(event)">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Full Name <span style="color:var(--cyan)">*</span></label>
+                  <input type="text" class="form-control" placeholder="Your name" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email Address <span style="color:var(--cyan)">*</span></label>
+                  <input type="email" class="form-control" placeholder="you@example.com" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Subject</label>
+                  <select class="form-select">
+                    <option value="">Choose a topic…</option>
+                    <option>Suggest a Dataset</option>
+                    <option>Report a Bug</option>
+                    <option>Research Collaboration</option>
+                    <option>API / Integration</option>
+                    <option>General Feedback</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Institution / University</label>
+                  <input type="text" class="form-control" placeholder="e.g. IIT Bombay, MIT, Stanford…" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Message <span style="color:var(--cyan)">*</span></label>
+                  <textarea class="form-control" rows="5" placeholder="Describe your query, suggestion, or feedback in detail…" required></textarea>
+                </div>
+                <div class="col-12">
+                  <label class="d-flex align-items-center gap-2" style="cursor:pointer;font-size:0.85rem;color:var(--text-secondary)">
+                    <input type="checkbox" style="accent-color:var(--cyan)">
+                    I agree to the privacy policy and terms of use
+                  </label>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn-primary-glow" style="width:100%;justify-content:center;padding:14px">
+                    <i class="fa-solid fa-paper-plane"></i> Send Message
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Success state (hidden) -->
+            <div id="formSuccess" style="display:none;text-align:center;padding:40px 20px;">
+              <div style="font-size:3rem;color:var(--cyan);margin-bottom:16px"><i class="fa-solid fa-circle-check"></i></div>
+              <h4 style="color:var(--white);margin-bottom:8px">Message sent!</h4>
+              <p style="color:var(--text-secondary)">We typically respond within 24 hours. Thank you for reaching out.</p>
+              <button onclick="resetForm()" class="btn-ghost mt-4" style="padding:10px 24px;font-size:0.85rem">Send another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR -->
+      <div class="col-lg-5">
+
+        <!-- Contact cards -->
+        <div class="card-dv mb-4 d-flex gap-4 align-items-start">
+          <div class="card-dv-icon icon-cyan" style="margin-bottom:0;flex-shrink:0"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <h4 style="font-size:0.95rem;margin-bottom:4px">Email Us</h4>
+            <a href="mailto:hello@dataverse-ai.dev" style="color:var(--cyan);font-size:0.85rem;text-decoration:none">hello@dataverse-ai.dev</a>
+            <p style="font-size:0.78rem;margin-top:4px">Response within 24 hours on working days.</p>
+          </div>
+        </div>
+
+        <div class="card-dv mb-4 d-flex gap-4 align-items-start">
+          <div class="card-dv-icon icon-violet" style="margin-bottom:0;flex-shrink:0"><i class="fa-brands fa-github"></i></div>
+          <div>
+            <h4 style="font-size:0.95rem;margin-bottom:4px">GitHub</h4>
+            <a href="#" style="color:var(--violet);font-size:0.85rem;text-decoration:none">github.com/dataverse-ai</a>
+            <p style="font-size:0.78rem;margin-top:4px">Open an issue or contribute a PR.</p>
+          </div>
+        </div>
+
+        <div class="card-dv mb-4 d-flex gap-4 align-items-start">
+          <div class="card-dv-icon icon-gold" style="margin-bottom:0;flex-shrink:0"><i class="fa-brands fa-linkedin"></i></div>
+          <div>
+            <h4 style="font-size:0.95rem;margin-bottom:4px">LinkedIn</h4>
+            <a href="#" style="color:var(--gold);font-size:0.85rem;text-decoration:none">linkedin.com/in/your-profile</a>
+            <p style="font-size:0.78rem;margin-top:4px">Connect for research collaborations.</p>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="analytics-panel">
+          <div class="analytics-header"><h5>FAQ</h5></div>
+          <div class="analytics-body" style="padding:0">
+            <div class="accordion" id="faqAccordion">
+
+              <div style="border-bottom:1px solid var(--border)">
+                <button onclick="toggleFAQ(this)" style="width:100%;text-align:left;background:none;border:none;padding:16px 20px;color:var(--text-primary);font-size:0.85rem;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+                  Is DataVerse-AI free to use?
+                  <i class="fa-solid fa-chevron-down" style="color:var(--text-muted);font-size:0.75rem;transition:transform 0.2s"></i>
+                </button>
+                <div class="faq-body" style="display:none;padding:0 20px 16px;font-size:0.83rem;color:var(--text-secondary)">
+                  Yes — browsing and searching datasets is completely free. Some datasets may require registration on the originating platform to download.
+                </div>
+              </div>
+
+              <div style="border-bottom:1px solid var(--border)">
+                <button onclick="toggleFAQ(this)" style="width:100%;text-align:left;background:none;border:none;padding:16px 20px;color:var(--text-primary);font-size:0.85rem;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+                  How do I suggest a new dataset?
+                  <i class="fa-solid fa-chevron-down" style="color:var(--text-muted);font-size:0.75rem;transition:transform 0.2s"></i>
+                </button>
+                <div class="faq-body" style="display:none;padding:0 20px 16px;font-size:0.83rem;color:var(--text-secondary)">
+                  Use the contact form above and select "Suggest a Dataset". Include the dataset name, source URL, and why it's valuable for research.
+                </div>
+              </div>
+
+              <div style="border-bottom:1px solid var(--border)">
+                <button onclick="toggleFAQ(this)" style="width:100%;text-align:left;background:none;border:none;padding:16px 20px;color:var(--text-primary);font-size:0.85rem;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+                  Is there an API available?
+                  <i class="fa-solid fa-chevron-down" style="color:var(--text-muted);font-size:0.75rem;transition:transform 0.2s"></i>
+                </button>
+                <div class="faq-body" style="display:none;padding:0 20px 16px;font-size:0.83rem;color:var(--text-secondary)">
+                  A REST API is planned as a future integration — it will allow programmatic dataset search and metadata retrieval.
+                </div>
+              </div>
+
+              <div>
+                <button onclick="toggleFAQ(this)" style="width:100%;text-align:left;background:none;border:none;padding:16px 20px;color:var(--text-primary);font-size:0.85rem;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+                  Can I contribute to this project?
+                  <i class="fa-solid fa-chevron-down" style="color:var(--text-muted);font-size:0.75rem;transition:transform 0.2s"></i>
+                </button>
+                <div class="faq-body" style="display:none;padding:0 20px 16px;font-size:0.83rem;color:var(--text-secondary)">
+                  Absolutely! The project is open-source on GitHub. You can fork the repo, submit pull requests, or open issues to suggest improvements.
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+<script>
+function submitForm(e) {
+  e.preventDefault();
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+function resetForm() {
+  document.getElementById('contactForm').reset();
+  document.getElementById('contactForm').style.display = 'block';
+  document.getElementById('formSuccess').style.display = 'none';
+}
+
+function toggleFAQ(btn) {
+  const body = btn.nextElementSibling;
+  const icon = btn.querySelector('i');
+  const isOpen = body.style.display !== 'none';
+  body.style.display = isOpen ? 'none' : 'block';
+  icon.style.transform = isOpen ? '' : 'rotate(180deg)';
+}
+</script>
+</body>
+</html>

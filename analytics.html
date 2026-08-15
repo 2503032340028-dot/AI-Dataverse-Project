@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics Dashboard — DataVerse-AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="section-eyebrow">Platform Insights</div>
+    <h1 class="display-2" style="color:var(--white)">Analytics Dashboard</h1>
+    <p style="color:var(--text-secondary);margin-top:10px">Track dataset trends, growth, and usage patterns across DataVerse-AI.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- KPI Row -->
+    <div class="row g-3 mb-5">
+      <div class="col-6 col-md-3">
+        <div class="kpi-card">
+          <div class="kpi-value">12,480</div>
+          <div class="kpi-label">Total Datasets</div>
+          <div class="kpi-change kpi-up"><i class="fa-solid fa-arrow-trend-up"></i> +340 this month</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kpi-card">
+          <div class="kpi-value">3.2M</div>
+          <div class="kpi-label">Total Downloads</div>
+          <div class="kpi-change kpi-up"><i class="fa-solid fa-arrow-trend-up"></i> +18% vs last month</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kpi-card">
+          <div class="kpi-value">84K</div>
+          <div class="kpi-label">Active Users</div>
+          <div class="kpi-change kpi-up"><i class="fa-solid fa-arrow-trend-up"></i> +6.4% MoM</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kpi-card">
+          <div class="kpi-value">48</div>
+          <div class="kpi-label">Categories</div>
+          <div class="kpi-change" style="color:var(--text-muted)"><i class="fa-solid fa-minus"></i> Stable</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 1: Download trend + Category donut -->
+    <div class="row g-4 mb-4">
+      <div class="col-lg-8">
+        <div class="analytics-panel">
+          <div class="analytics-header">
+            <h5>Monthly Downloads (2024)</h5>
+            <div class="d-flex gap-2">
+              <button class="filter-pill active" style="padding:4px 12px;font-size:0.75rem">All</button>
+              <button class="filter-pill" style="padding:4px 12px;font-size:0.75rem">ML</button>
+              <button class="filter-pill" style="padding:4px 12px;font-size:0.75rem">Health</button>
+            </div>
+          </div>
+          <div class="analytics-body">
+            <canvas id="downloadChart" height="120"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="analytics-panel" style="height:100%">
+          <div class="analytics-header"><h5>By Category</h5></div>
+          <div class="analytics-body">
+            <canvas id="categoryDonut" height="180"></canvas>
+            <div class="chart-legend mt-3">
+              <div class="legend-item"><div class="legend-dot" style="background:#00D4FF"></div>Computer Vision</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#7C6FFF"></div>NLP</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#F0B429"></div>Healthcare</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#00E5A0"></div>Finance</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#FF6B6B"></div>Other</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Dataset growth + Format split -->
+    <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+        <div class="analytics-panel">
+          <div class="analytics-header"><h5>Dataset Growth Over Time</h5></div>
+          <div class="analytics-body">
+            <canvas id="growthChart" height="180"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="analytics-panel">
+          <div class="analytics-header"><h5>File Format Distribution</h5></div>
+          <div class="analytics-body">
+            <canvas id="formatChart" height="180"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 3: Top datasets table + Geo bar -->
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="analytics-panel">
+          <div class="analytics-header"><h5>Top 10 Most Downloaded</h5></div>
+          <div style="overflow-x:auto">
+            <table class="table-dv">
+              <thead><tr><th>#</th><th>Dataset</th><th>Domain</th><th>Downloads</th><th>Trend</th></tr></thead>
+              <tbody id="topTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="analytics-panel" style="height:100%">
+          <div class="analytics-header"><h5>Downloads by Access Type</h5></div>
+          <div class="analytics-body">
+            <canvas id="accessChart" height="260"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+<script>
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const GRID   = { color: '#1E2F50' };
+const TICK   = { color: '#8FA3C8', font: { size: 11 } };
+const BASE_OPTS = { plugins:{legend:{display:false}}, scales:{ x:{grid:GRID,ticks:TICK}, y:{grid:GRID,ticks:TICK} } };
+
+// Download trend
+new Chart(document.getElementById('downloadChart'), {
+  type:'bar',
+  data: {
+    labels: MONTHS,
+    datasets: [
+      { label:'Downloads', data:[180000,210000,195000,240000,260000,290000,310000,285000,330000,345000,380000,410000],
+        backgroundColor:'rgba(0,212,255,0.5)', borderColor:'#00D4FF', borderWidth:1, borderRadius:4 }
+    ]
+  },
+  options: BASE_OPTS
+});
+
+// Category donut
+new Chart(document.getElementById('categoryDonut'), {
+  type:'doughnut',
+  data: {
+    labels:['Computer Vision','NLP','Healthcare','Finance','Other'],
+    datasets:[{ data:[34,26,18,12,10],
+      backgroundColor:['#00D4FF','#7C6FFF','#F0B429','#00E5A0','#FF6B6B'],
+      borderWidth:0, hoverOffset:8 }]
+  },
+  options:{ plugins:{ legend:{display:false} }, cutout:'70%' }
+});
+
+// Growth line
+new Chart(document.getElementById('growthChart'), {
+  type:'line',
+  data: {
+    labels:['2019','2020','2021','2022','2023','2024'],
+    datasets:[{ label:'Datasets', data:[3200,4800,6500,8100,10400,12480],
+      borderColor:'#00E5A0', backgroundColor:'rgba(0,229,160,0.08)',
+      fill:true, tension:0.4, pointBackgroundColor:'#00E5A0', borderWidth:2 }]
+  },
+  options: BASE_OPTS
+});
+
+// Format bar
+new Chart(document.getElementById('formatChart'), {
+  type:'bar',
+  data:{
+    labels:['CSV','JPEG/PNG','JSON','Parquet','HDF5','TFRecord','Other'],
+    datasets:[{ data:[38,28,14,9,5,4,2],
+      backgroundColor:['#00D4FF','#7C6FFF','#F0B429','#00E5A0','#00D4FF','#7C6FFF','#8FA3C8'],
+      borderRadius:4, borderWidth:0 }]
+  },
+  options:{...BASE_OPTS, indexAxis:'y', plugins:{legend:{display:false}},
+    scales:{x:{...BASE_OPTS.scales.x, ticks:{...TICK,callback:v=>v+'%'}},y:{grid:GRID,ticks:TICK}}}
+});
+
+// Access type polar
+new Chart(document.getElementById('accessChart'), {
+  type:'polarArea',
+  data:{
+    labels:['Free','API','Premium'],
+    datasets:[{ data:[68,22,10],
+      backgroundColor:['rgba(0,229,160,0.7)','rgba(124,111,255,0.7)','rgba(240,180,41,0.7)'],
+      borderWidth:0 }]
+  },
+  options:{ plugins:{ legend:{ position:'bottom', labels:{color:'#8FA3C8',font:{size:11}} } },
+    scales:{ r:{ grid:{color:'#1E2F50'}, ticks:{display:false} } } }
+});
+
+// Top table
+const TOP = [
+  ['ImageNet-1K','Computer Vision','284,120'],
+  ['Common Crawl','NLP','198,450'],
+  ['MIMIC-IV','Healthcare','142,880'],
+  ['ERA5 Climate','Climate','98,200'],
+  ['S&P 500 Daily','Finance','86,340'],
+  ['COCO 2017','Computer Vision','80,100'],
+  ['SQuAD 2.0','NLP','72,600'],
+  ['COVID-19 Open','Healthcare','68,400'],
+  ['World Bank WDI','Government','54,200'],
+  ['EuroSAT','Remote Sensing','42,800'],
+];
+
+const sparks = (n) => {
+  const vals = Array.from({length:5},()=>Math.floor(Math.random()*20+4));
+  const max  = Math.max(...vals);
+  return vals.map(v=>`<span style="height:${Math.round(v/max*20)}px;background:var(--cyan);opacity:0.6"></span>`).join('');
+};
+
+document.getElementById('topTable').innerHTML = TOP.map(([name,domain,dl],i)=>`
+  <tr>
+    <td style="color:var(--text-muted);font-size:0.8rem">${i+1}</td>
+    <td class="name-cell"><a href="detail.html" style="color:var(--text-primary);text-decoration:none">${name}</a></td>
+    <td><span class="t-tag ${i%2===0?'cyan':'violet'}" style="display:inline;font-size:0.7rem">${domain}</span></td>
+    <td class="mono" style="color:var(--cyan);font-size:0.82rem">${dl}</td>
+    <td><div class="sparkbar" style="display:flex;gap:2px;align-items:flex-end;height:20px">${sparks(i)}</div></td>
+  </tr>`).join('');
+</script>
+</body>
+</html>
